@@ -1,0 +1,30 @@
+<section class="band" id="contact" style="background:var(--card)"><div class="wrap twocol">
+  <div>
+    <h2>Questions, quotes and campaigns</h2>
+    <div class="faq" style="grid-template-columns:minmax(0,1fr)">
+      <div><b>Is Perovskino still open source?</b>The academic design is, on GitHub. The commercial unit adds assembly, calibration, enclosure, connectivity and the cloud service.</div>
+      <div><b>Does it work on cells without hysteresis?</b>Yes. On ParaSol, Perovskinos also track silicon reference cells, CIGS and dye cells. Pseudo-galvanostatic tracking simply stays stable when hysteresis appears.</div>
+      <div><b>What if my outdoor site has no WiFi?</b>We supply an optional GSM router; mobile data is billed separately.</div>
+      <div><b>Can I mix models in one campaign?</b>Yes. Every tracker reports to the same account, whatever its model.</div>
+      <div><b>Who is behind it?</b>The Open Solar Stability Lab at the Instituto de Nanociencia y Materiales de Aragón (INMA, CSIC–Universidad de Zaragoza) and HOWLab at the Aragon Institute for Engineering Research (I3A, Universidad de Zaragoza). The project is led by Emilio J. Juárez-Pérez. Commercial units will be supplied through a Universidad de Zaragoza spin-off now in preparation.</div>
+    </div>
+  </div>
+  <div>
+    <!-- Quote form via Web3Forms (web3forms.com). The access key is public by design. -->
+    <form id="q" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="faea3f9d-e89e-4a67-ae65-c8511f1040ff">
+      <input type="hidden" name="subject" value="Perovskino quote request">
+      <input type="hidden" name="from_name" value="Perovskino website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <label for="fn">Name<input id="fn" name="name" autocomplete="name" required></label>
+      <label for="fi">Institution<input id="fi" name="institution" autocomplete="organization"></label>
+      <label class="full" for="fe">Email<input id="fe" name="email" type="email" autocomplete="email" required></label>
+      <label for="fm">Interested in<select id="fm" name="model"><option>Not sure yet</option>{% for m in site.data.models %}<option>{{ m.name }}{% if m.on_demand %} (on demand){% endif %}</option>{% endfor %}<option>Weather station</option><option>Outdoor campaign at ParaSol</option></select></label>
+      <label for="fc">Number of trackers<input id="fc" name="trackers" type="number" min="1" value="4"></label>
+      <label class="full" for="ft">Devices and goals<textarea id="ft" name="message" rows="4" placeholder="Example: 12 carbon-electrode cells, Voc ≈ 1 V, outdoor ISOS-O2 for a year."></textarea></label>
+      <div class="full"><button class="btn" type="submit">Request a quote</button></div>
+      <p id="sent" class="mute"></p>
+    </form>
+    <p class="mute" style="font-size:14px">Or write to info@perovskino.com</p>
+  </div>
+</div></section>

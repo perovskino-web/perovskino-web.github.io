@@ -1,0 +1,8 @@
+<nav><div class="wrap">
+  <a class="logo" href="{{ '/' | relative_url }}">{% include logo.svg %}</a>
+  {%- assign home = '/' | relative_url -%}
+  <div class="links">
+    <a href="{{ home }}#models">Models</a><a href="{{ home }}#live">Live demo</a><a href="{{ home }}#proof">Publications</a><a href="{{ home }}#sites">Test sites</a><a href="{{ home }}#story">Story</a><a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} class="on" aria-current="page"{% endif %}>Blog</a><a href="{{ home }}#contact">Contact</a>
+  </div>
+  <a class="btn" href="{{ home }}#contact">Request a quote</a>
+</div></nav>

@@ -1,0 +1,62 @@
+# Perovskino models. This file drives the model cards, the operating-envelope chart,
+# the "Which model fits my device?" tool and the options of the quote form.
+#
+# Text fields (shown on the cards):   current, voltage, power, use
+# Number fields (used by the chart and the tool):
+#   i_max_ma   maximum current in mA (leave empty if only the power limits it)
+#   v_max      maximum voltage in V
+#   p_max_w    maximum power in W (leave empty if unlimited / on demand)
+# Order matters: the tool recommends the first standard model that fits.
+
+- id: lp
+  name: LowPower
+  swatch: var(--lp)
+  current: "< 50 mA"
+  voltage: "< 85 V"
+  power: "< 4 W"
+  i_max_ma: 50
+  v_max: 85
+  p_max_w: 4
+  use: "Single cells and small minimodules: the everyday channel for lab and rooftop campaigns."
+  fit: "Within 50 mA, 85 V and 4 W."
+  chart: {label: LowPower, short: LP, at_v: 40, at_ma: 6, ink: "var(--bg)"}
+
+- id: hv
+  name: LowPower HV
+  swatch: var(--hv)
+  current: "< 50 mA"
+  voltage: "< 150 V"
+  power: "< 6 W"
+  i_max_ma: 50
+  v_max: 150
+  p_max_w: 6
+  use: "Series-connected modules with high Voc and modest current, like the ~150 V modules on ParaSol."
+  fit: "Voc or power exceeds LowPower, current stays under 50 mA."
+  chart: {label: LP HV, short: HV, at_v: 118, at_ma: 6, ink: "var(--bg)"}
+
+- id: hp
+  name: HighPower
+  swatch: var(--hp)
+  current: "> 50 mA, up to 8 W / V"
+  voltage: "< 250 V"
+  power: "< 8 W"
+  i_max_ma:
+  v_max: 250
+  p_max_w: 8
+  use: "Larger-area modules whose power the tracker can still dissipate on board."
+  fit: "Current above 50 mA or voltage above 150 V, power under 8 W."
+  chart: {label: HighPower, short: HP, at_v: 205, at_ma: 4, ink: "var(--ink)"}
+
+- id: vhp
+  name: Very High Power
+  on_demand: true
+  swatch: "repeating-linear-gradient(45deg,var(--hv) 0 3px,transparent 3px 7px)"
+  current: "on request"
+  voltage: "on request"
+  power: "> 8 W"
+  i_max_ma:
+  v_max: 250
+  p_max_w:
+  use: "Beyond 8 W the energy goes to an external load or sink (electronic load, battery) instead of the tracker. Built on demand for your modules."
+  fit: "Power above 8 W: an external load or energy sink takes the energy. Contact us for a quote."
+  chart: {label: Very High Power (on demand), short: "VHP, on demand", at_v: 165, at_ma: 500, at_v_short: 150}

@@ -1,0 +1,66 @@
+<header class="band hero" id="top"><div class="wrap">
+  <div class="herotop">
+    <h1>Long-term MPP tracking for perovskite solar cells, now ready to use</h1>
+    <div>
+      <p class="lede">Perovskino started as an open-source academic tracker, <a href="#proof">published</a> in 2024 and running outdoors since 2022. The commercial Perovskino keeps the same pseudo-galvanostatic tracking, robust on strongly hysteretic devices and just as reliable on cells without hysteresis, and arrives assembled, tested and connected: WiFi, a cloud dashboard and your data in your own account.</p>
+      <div class="cta"><a class="btn" href="#models">See the models</a><a class="btn ghost" href="#live">Watch a module live</a></div>
+    </div>
+  </div>
+  <div class="demo" id="demo" aria-label="Commercial Perovskino tracking a perovskite module (animation)">
+    <div class="stage">
+      <svg viewBox="220 0 1200 1000" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Commercial Perovskino in a DIN-rail enclosure, 110 × 100 × 25 mm, wired to a perovskite module under the sun">
+        <defs>
+          <marker id="cota" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 1.5L10 5L0 8.5Z" fill="#3a3d42"/></marker>
+          <filter id="mshadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1d1f22" flood-opacity=".16"/></filter>
+        </defs>
+        <image href="{{ '/assets/img/hero-scene.jpg' | relative_url }}" x="220" y="0" width="1200" height="1000"/>
+        <g stroke="#3a3d42" stroke-width="1.2" fill="none"><path d="M372 786L340 767M361 230L328 221M288 213L288 113M655 310L655 210M655 386L738 412M786 370L873 395"/></g>
+        <g stroke="#3a3d42" stroke-width="1.8" fill="none" marker-start="url(#cota)" marker-end="url(#cota)"><path d="M347 766.5L334.5 221"/><path d="M295 146L648 243"/><path d="M732.1 409.9L867.7 393.4"/></g>
+        <g class="cotas" fill="#1d1f22" text-anchor="middle" stroke="#eff0eb" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+          <text x="312" y="494" transform="rotate(-91.7 312 494)">110 mm</text>
+          <text x="472" y="170" transform="rotate(15.7 472 170)">100 mm</text>
+          <text x="805" y="382" transform="rotate(-6.9 805 382)">25 mm</text>
+        </g>
+        <g transform="translate(0,-40)">
+          <g class="rays"><path d="M1180 76v-22M1180 204v22M1116 140h-22M1244 140h22M1135 95l-15-15M1225 185l15 15M1135 185l-15 15M1225 95l15-15" stroke="#e9a23b" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="1180" cy="140" r="38" fill="#f2b33d"/>
+          <path class="beam" d="M1150 186L1080 262M1180 190L1180 262M1210 186L1280 262" stroke="#e9a23b" stroke-width="3" stroke-dasharray="10 14" stroke-linecap="round" fill="none"/>
+        </g>
+        <g><text class="irr1" x="1078" y="58" text-anchor="end">Irradiance</text><text class="irr2" x="1078" y="92" text-anchor="end">927 W/m²</text></g>
+        <g filter="url(#mshadow)"><rect x="994.5" y="210.5" width="359" height="329" rx="10" fill="#dfe6ea" stroke="#b9c4cb"/></g>
+        <rect x="1008" y="224" width="332" height="302" rx="4" fill="#2b211d"/>
+        <path d="M1063.3 224V526M1118.7 224V526M1174 224V526M1229.3 224V526M1284.7 224V526" stroke="#5b4a40" stroke-width="2"/>
+        <rect x="1008" y="224" width="332" height="10" fill="#a9b2b8"/><rect x="1008" y="516" width="332" height="10" fill="#a9b2b8"/>
+        <rect x="1008" y="224" width="332" height="302" fill="#ffd27a" opacity=".1"/>
+        <path d="M745 628C880 628 880 312 994 312" stroke="#2a2c30" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M683 634C720 700 880 680 994 522" stroke="#c8352b" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path class="flow flow-n" d="M745 628C880 628 880 312 994 312" stroke="#ffd27a" stroke-width="3.5" stroke-dasharray="3 17" stroke-linecap="round" fill="none"/>
+        <path class="flow flow-p" d="M683 634C720 700 880 680 994 522" stroke="#ffd27a" stroke-width="3.5" stroke-dasharray="3 17" stroke-linecap="round" fill="none"/>
+        <circle cx="745" cy="628" r="6" fill="#2a2c30" stroke="#fff" stroke-width="2"/><circle cx="683" cy="634" r="6" fill="#c8352b" stroke="#fff" stroke-width="2"/>
+        <rect x="976" y="260" width="22" height="24" rx="3" fill="#2a2c30"/><text class="pm" x="987" y="279" text-anchor="middle">−</text>
+        <rect x="976" y="470" width="22" height="24" rx="3" fill="#c8352b"/><text class="pm" x="987" y="489" text-anchor="middle">+</text>
+      </svg>
+    </div>
+    <div class="dpanel">
+      <div class="dhead"><span class="dlive"><i></i><span id="dstat">Tracking</span></span><button type="button" class="dbtn" id="dpause" aria-pressed="false">Pause</button></div>
+      <div class="dcards">
+        <div><span>V <small>(V)</small></span><b id="dv">43.0</b></div>
+        <div><span>J <small>(mA/cm²)</small></span><b id="dj">0.0535</b></div>
+        <div class="dp"><span>P <small>(mW/cm²)</small></span><b id="dpw">2.30</b></div>
+      </div>
+      <div class="dchart">
+        <div class="dct"><b>J–V check</b><span><i class="lf"></i>Forward <i class="lb"></i>Backward</span></div>
+        <svg viewBox="0 0 360 300" id="djv" role="img" aria-label="Forward and backward J–V curves with their maximum power points and the tracker's operating point"></svg>
+      </div>
+      <div class="dtab">
+        <span></span><b>Fwd</b><b class="bw">Bwd</b>
+        <span>J<sub>sc</sub> <small>mA/cm²</small></span><span>0.116</span><span class="bw">0.0923</span>
+        <span>V<sub>oc</sub> <small>V</small></span><span>82.26</span><span class="bw">83.39</span>
+        <span>FF</span><span>0.19</span><span class="bw">0.30</span>
+        <span>P<sub>mpp</sub> <small>mW/cm²</small></span><span>1.86</span><span class="bw">2.30</span>
+        <span>η <small>%</small></span><span>2.0</span><span class="bw">2.5</span>
+      </div>
+    </div>
+    <p class="dnote">Animation replaying the real backward/forward J–V check shown below: the operating point (orange) keeps the module at its maximum power point.</p>
+  </div>
+</div></header>

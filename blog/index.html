@@ -1,0 +1,23 @@
+---
+layout: default
+title: Blog
+description: News, field notes from ParaSol and application notes on long-term MPP tracking of perovskite solar cells.
+---
+<section class="band post"><div class="wrap narrow">
+  <h1>Blog</h1>
+  <p class="lede">News from the Perovskino project, field notes from our outdoor platforms and practical notes on measuring perovskite stability.</p>
+  {% if site.posts.size > 0 %}
+  <ul class="postlist">
+    {% for post in site.posts %}
+    <li>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 40 }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="mute">No posts yet.</p>
+  {% endif %}
+  <p class="mute" style="font-size:14px">Follow new posts via <a href="{{ '/blog/feed.xml' | relative_url }}">RSS</a>.</p>
+</div></section>

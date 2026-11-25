@@ -1,0 +1,34 @@
+# Site settings — perovskino.com (GitHub Pages, user site perovskinoweb.github.io)
+title: Perovskino
+description: >-
+  Pseudo-galvanostatic MPP trackers for long-term stability testing of perovskite
+  solar cells, with WiFi and a cloud dashboard.
+url: "https://perovskino.com"
+baseurl: ""
+lang: en
+author: Emilio J. Juárez-Pérez
+logo: /assets/img/logo-perovskino.svg
+
+# Blog
+permalink: /blog/:year/:month/:day/:title/
+timezone: Europe/Madrid
+
+# Plugins (both are supported by GitHub Pages out of the box)
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: blog/feed.xml
+
+# Markdown
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Files that are in the repository but not published
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - _source

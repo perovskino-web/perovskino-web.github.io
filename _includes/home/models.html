@@ -1,0 +1,48 @@
+<section class="band" id="models" style="background:var(--card)"><div class="wrap">
+  <h2>Four options, chosen by your device's voltage, current and power</h2>
+  <p style="margin-top:14px">All of them run the same pseudo-galvanostatic firmware, backward/forward J–V checks and cloud stack. The three standard models differ in the electrical window they can track; Very High Power is built on demand around an external load.</p>
+  
+  <div class="cards" id="cards">
+  {%- for m in site.data.models %}
+    <article class="card{% if m.on_demand %} ondemand{% endif %}">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="sw" style="background:{{ m.swatch }}"></span><h3>{{ m.name }}</h3>{% if m.on_demand %}<span class="tag">On demand</span>{% endif %}</div>
+      <dl><dt>Current</dt><dd>{{ m.current | xml_escape }}</dd><dt>Voltage</dt><dd>{{ m.voltage | xml_escape }}</dd><dt>Power</dt><dd>{{ m.power | xml_escape }}</dd></dl>
+      <p class="use" style="margin:0">{{ m.use }}</p>
+    </article>
+  {%- endfor %}
+  </div>
+
+  <div class="envgrid">
+    <div class="fig envfig"><svg id="env" role="img" aria-label="Operating envelopes of the Perovskino models in voltage–current space, with your device plotted"></svg></div>
+    <div class="tool" aria-live="polite">
+      <h3>Which model fits my device?</h3>
+      <div class="row">
+        <label for="voc">Voc (V)<input id="voc" type="number" min="0" step="0.1" value="12"></label>
+        <label for="isc">Isc (mA)<input id="isc" type="number" min="0" step="1" value="40"></label>
+        <label for="ff">Fill factor<input id="ff" type="number" min="0.2" max="0.9" step="0.05" value="0.7"></label>
+      </div>
+      <div class="result" id="res"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="presets"></div>
+      <p class="mute" style="font-size:13px;margin:0">P<sub>MPP</sub> ≈ FF·Voc·Isc. Dissipative trackers burn this power in the load, which sets the power limit. Use measured values from your best device.</p>
+    </div>
+  </div>
+
+  <ul class="common">
+    <li><b>Pseudo-galvanostatic MPPT</b>Photocurrent-controlled tracking, robust to hysteresis and slow ion dynamics.</li>
+    <li><b>Hysteresis over time</b>Every J–V check runs backward and forward; Voc, Jsc, FF and efficiency are stored per direction, so the hysteresis index can be followed day by day.</li>
+    <li><b>Device temperature</b>Probe input logged with every point.</li>
+    <li><b>Your cloud account</b>Live dashboard, CSV export. </li>
+    <li><b>One channel per tracker (no multiplexing)</b>Scale by adding units; 20+ trackers on one site is routine.</li>
+    <li><b>Pricing</b>Per tracker, plus an annual cloud subscription per tracker. Where WiFi is not available, GSM data is billed separately.</li>
+  </ul>
+
+  <div class="meteo" id="weather">
+    <div class="ph" data-img="{{ '/assets/img/weather-station.jpg' | relative_url }}"><b>Photo: weather station</b>The MQTT station on the ParaSol rooftop: pyranometer, anemometer and sensors.</div>
+    <div>
+      <h3>Add-on: weather station</h3>
+      <p style="margin-top:10px">Outdoor stability data only make sense next to the weather that produced them. Our compatible station (MODBUS / RS-485) publishes over MQTT straight into the same dashboard as your trackers, time-aligned with every MPP point and J–V check.</p>
+      <ul class="mlist"><li>Pyranometer (irradiance)</li><li>Horizontal/Device temperature probe </li><li>Ambient temperature and relative humidity</li><li>Anemometer (wind speed, a key thermal modulator outdoors)</li></ul>
+
+    </div>
+  </div>
+</div></section>

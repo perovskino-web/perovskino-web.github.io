@@ -1,0 +1,32 @@
+<section class="band" id="story"><div class="wrap twocol">
+  <div>
+    <h2>Born in an academic lab, built for real outdoor data</h2>
+    <p style="margin-top:16px">Perovskite solar cells, especially HTL-free and carbon-electrode architectures, often show strong hysteresis. Voltage-driven perturb-and-observe trackers can oscillate around such devices or report power the cell never delivers, while a fast J–V scan says little about how the cell behaves after hours at its working point. Commercial alternatives cost thousands per channel, so small labs could not collect the statistics stability work needs.</p>
+    <p>We built Perovskino at the Open Solar Stability Lab (INMA, CSIC–Universidad de Zaragoza) to fix both problems: an Arduino-based tracker that drives the cell by photocurrent, works equally well on silicon, CIGS or dye cells, and is cheap enough to give every device its own channel (no multiplexing). We published the design openly in 2024 and have used it ever since on our own rooftop and with partners in Europe and Japan.</p>
+    <p>Many groups asked for units they did not have to build. The commercial Perovskino is our answer, developed with <a href="https://howlab.i3a.es/">HOWLab</a> (I3A, Universidad de Zaragoza). It keeps the same tracking method inside a new architecture designed for the most demanding high-voltage perovskite modules, with straightforward data communication and quick deployment in the lab or outdoors.</p>
+  </div>
+  <div>
+    <ol class="tl">
+      <li><span class="y">2014</span><span>Stability tests of perovskite cells in climatic chambers start at Universitat Jaume I (Castellón), in the GDFO group, before INAM was founded.</span></li>
+      <li><span class="y">2015–2019</span><span>Perovskite stability research at OIST (Okinawa), including the identification of the gases actually released when MAPbI<sub>3</sub> degrades (<i>Energy Environ. Sci.</i> 2016, <a href="https://doi.org/10.1039/C6EE02016J">doi:10.1039/C6EE02016J</a>).</span></li>
+      <li><span class="y">2022</span><span>First Perovskino prototype, within the Spanish national project EASI: Arduino hardware, pseudo-galvanostatic tracking.</span></li>
+      <li><span class="y">2023–24</span><span>The ParaSol outdoor platform starts on the Campus Río Ebro rooftop, with an academic Perovskino on every device.</span></li>
+      <li><span class="y">2024</span><span>Published in <i>Cell Reports Physical Science</i> and <i>STAR Protocols</i>; hardware and firmware released on GitHub and Zenodo.</span></li>
+      <li><span class="y">Dec 2024</span><span>Cell boni3B01 (perovskite on porcelain stoneware, carbon electrode) goes outdoors: 430+ days under continuous MPPT.</span></li>
+      <li><span class="y">2025–26</span><span>Units running at, or for, U. Valencia, U. Cyprus and imec, Swansea University, ICN2 and OIST (<a href="https://www.emiliojuarez.es/2026/05/13/ParaSol-Collaborations/">see the collaborations</a>).</span></li>
+      <li class="now"><span class="y">2026</span><span><b>Commercial Perovskino</b>: assembled, tested, enclosed, WiFi and cloud.</span></li>
+    </ol>
+  </div>
+</div>
+<div class="wrap">
+  <div class="vs">
+    <div><h3>Academic Perovskino</h3><p class="mute" style="margin:6px 0 0">Open design, build it yourself</p>
+      <ul><li>Arduino + shield, documented step by step</li><li>USB to a PC, Python acquisition script</li><li>Free design on GitHub (CC BY-SA)</li><li>We no longer supply academic units</li></ul></div>
+    <div><h3>Commercial Perovskino</h3><p class="mute" style="margin:6px 0 0">Ready to use, out of the box</p>
+      <ul><li>Assembled, calibrated and tested; serial number registered in the cloud</li><li>Enclosure suitable for outdoor stations</li><li>One channel per tracker (no multiplexing), so one device never disturbs another</li><li>WiFi; optional GSM router where there is no network</li><li>Cloud dashboard, CSV export and support</li></ul></div>
+  </div>
+  <div class="why">
+    <div class="ph" data-img="{{ '/assets/img/fig-perov-acad-po.png' | relative_url }}"><b>Figure: Academic Perovskino</b>From the Cell Reports Physical Science paper: power delivered by a high-hysteresis cell under both tracking strategies.</div>
+    <div class="ph" data-img="{{ '/assets/img/fig-perov-comm.png' | relative_url }}"><b>Sketch: outdoor enclosure for the commercial Perovskino</b>IP67 box with solar shield and ePTFE vent.</div>
+  </div>
+</div></section>
