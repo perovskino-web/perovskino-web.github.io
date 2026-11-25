@@ -79,7 +79,4 @@ const f=$('#q');f.addEventListener('submit',async e=>{e.preventDefault();
  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
   $('#sent').textContent=r.ok?'Thank you. We will reply within a few working days.':'Could not send. Please write to info@perovskino.com';if(r.ok)f.reset()}
  catch(err){$('#sent').textContent='Could not send. Please write to info@perovskino.com'}});
-/* photos: drop files with these names into assets/img/ and they replace the placeholders */
-document.querySelectorAll('.ph[data-img]').forEach(b=>{const im=new Image();im.onload=()=>{im.alt=b.querySelector('b')?.textContent.replace(/^[^:]*:\s*/,'')||'';b.replaceWith(Object.assign(im,{className:'photo'}))};im.src=b.dataset.img});
-document.querySelectorAll('.ph[data-img]').forEach(b=>b.insertAdjacentHTML('beforeend',`<code style="font-size:12px;opacity:.75">${b.dataset.img}</code>`));
 }
