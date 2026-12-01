@@ -12,13 +12,13 @@
   name: LowPower
   swatch: var(--lp)
   current: "< 50 mA"
-  voltage: "< 70 V"
+  voltage: "< 60 V"
   power: "< 4 W"
   i_max_ma: 50
-  v_max: 70
+  v_max: 60
   p_max_w: 4
   use: "Single cells and small minimodules: the everyday channel for lab and rooftop campaigns."
-  fit: "Within 50 mA, 70 V and 4 W."
+  fit: "Within 50 mA, 60 V and 4 W."
   chart: {label: LowPower, short: LP, at_v: 40, at_ma: 6, ink: "var(--bg)"}
 
 - id: hv
@@ -37,7 +37,7 @@
 - id: hp
   name: HighPower
   swatch: var(--hp)
-  current: "> 50 mA, up to 8 W / V"
+  current: "> 50 mA, up to 8 W"
   voltage: "< 250 V"
   power: "< 8 W"
   i_max_ma:
