@@ -11,44 +11,45 @@
 - id: lp
   name: LowPower
   swatch: var(--lp)
-  current: "< 50 mA"
+  current: "< 70 mA"
   voltage: "< 60 V"
   power: "< 4 W"
-  i_max_ma: 50
+  i_max_ma: 70
   v_max: 60
   p_max_w: 4
   use: "Single cells and small minimodules: the everyday channel for lab and rooftop campaigns."
-  fit: "Within 50 mA, 60 V and 4 W."
-  chart: {label: LowPower, short: LP, at_v: 40, at_ma: 6, ink: "var(--bg)"}
+  fit: "Within 70 mA, 60 V and 4 W."
+  chart: {label: LowPower, short: LP, at_v: 30, at_ma: 6, ink: "var(--bg)"}
 
 - id: hv
   name: LowPower HV
   swatch: var(--hv)
-  current: "< 50 mA"
-  voltage: "< 150 V"
-  power: "< 6 W"
-  i_max_ma: 50
-  v_max: 150
-  p_max_w: 6
-  use: "Series-connected modules with high Voc and modest current, like the ~150 V modules on ParaSol."
-  fit: "Voc or power exceeds LowPower, current stays under 50 mA."
-  chart: {label: LP HV, short: HV, at_v: 118, at_ma: 6, ink: "var(--bg)"}
+  current: "< 70 mA"
+  voltage: "< 120 V"
+  power: "< 8 W"
+  i_max_ma: 70
+  v_max: 120
+  p_max_w: 8
+  use: "Series-connected modules with high Voc and modest current, like the ~120 V modules on ParaSol."
+  fit: "Voc or power exceeds LowPower, current stays under 70 mA."
+  chart: {label: LowPower HV, short: HV, at_v: 90, at_ma: 6, ink: "var(--bg)"}
 
 - id: hp
   name: HighPower
+  on_demand: true
   swatch: var(--hp)
-  current: "> 50 mA, up to 8 W"
+  current: "> 70 mA, up to 8 W"
   voltage: "< 250 V"
   power: "< 8 W"
   i_max_ma:
   v_max: 250
   p_max_w: 8
   use: "Larger-area modules whose power the tracker can still dissipate on board."
-  fit: "Current above 50 mA or voltage above 150 V, power under 8 W."
-  chart: {label: HighPower, short: HP, at_v: 205, at_ma: 4, ink: "var(--ink)"}
+  fit: "Current above 70 mA or voltage above 150 V, power under 8 W."
+  chart: {label: HighPower (on demand), short: "HP, on demand", at_v: 180, at_ma: 4, ink: "var(--bg)"}
 
 - id: vhp
-  name: Very High Power
+  name: VeryHighPower
   on_demand: true
   swatch: "repeating-linear-gradient(45deg,var(--hv) 0 3px,transparent 3px 7px)"
   current: "on request"
@@ -59,4 +60,4 @@
   p_max_w:
   use: "Beyond 8 W the energy goes to an external load or sink (electronic load, battery) instead of the tracker. Built on demand for your modules."
   fit: "Power above 8 W: an external load or energy sink takes the energy. Contact us for a quote."
-  chart: {label: Very High Power (on demand), short: "VHP, on demand", at_v: 165, at_ma: 500, at_v_short: 150}
+  chart: {label: VeryHighPower (on demand), short: "VHP, on demand", at_v: 165, at_ma: 500, at_v_short: 150, ink: "var(--ink)"}
